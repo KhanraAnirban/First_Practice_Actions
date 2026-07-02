@@ -1,0 +1,20 @@
+name: Test And Deploy
+on:
+  push:
+
+jobs:
+  react-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      
+      - name: Install Node modules
+        run: npm ci
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Test
+        run: npm test
